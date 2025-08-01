@@ -1,0 +1,494 @@
+/* Reset & base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #e0f7fa, #80deea);
+  color: #222;
+  min-height: 100vh;
+  padding: 30px 15px;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  background: white;
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Headings */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: #00796b;
+  letter-spacing: 1.2px;
+}
+
+/* Dark mode toggle button */
+#darkModeToggle {
+  display: block;
+  margin: 0 auto 25px;
+  padding: 12px 28px;
+  font-size: 1rem;
+  background-color: #00796b;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(0,121,107,0.5);
+  transition: background-color 0.3s ease;
+}
+
+#darkModeToggle:hover {
+  background-color: #004d40;
+}
+
+/* Form styles */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+
+form input,
+form button {
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: 1.8px solid #b2dfdb;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  min-width: 180px;
+}
+
+form input:focus {
+  outline: none;
+  border-color: #00796b;
+  box-shadow: 0 0 8px #00796b;
+}
+
+form button {
+  background-color: #00796b;
+  color: white;
+  border: none;
+  min-width: 140px;
+  font-weight: 600;
+  box-shadow: 0 6px 15px rgba(0,121,107,0.5);
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #004d40;
+}
+
+/* Filter container */
+.filter {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #004d40;
+}
+
+.filter label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+}
+
+.filter input[type="date"] {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1.5px solid #b2dfdb;
+  transition: border-color 0.3s ease;
+}
+
+.filter input[type="date"]:focus {
+  border-color: #00796b;
+  box-shadow: 0 0 6px #00796b;
+}
+
+/* Total amount display */
+#totalAmount {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #00796b;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+/* Expense list styles */
+#expense-list {
+  background-color: #e0f2f1;
+  padding: 20px 25px;
+  border-radius: 14px;
+  max-height: 380px;
+  overflow-y: auto;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.05);
+}
+
+/* Each date group */
+.expense-date-group {
+  margin-top: 25px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #004d40;
+  border-bottom: 2px solid #00796b;
+  padding-bottom: 6px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.expense-item {
+  margin-left: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border-bottom: 1px solid #a7c4bf;
+  background-color: #b2dfdb;
+  border-radius: 8px;
+  margin-top: 12px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.06);
+  transition: background-color 0.3s ease;
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.expense-item:hover {
+  background-color: #80cbc4;
+}
+
+.expense-info {
+  flex-grow: 1;
+  font-weight: 600;
+  color: #004d40;
+  user-select: none;
+}
+
+/* Buttons container */
+.expense-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Buttons style */
+.expense-actions button {
+  cursor: pointer;
+  border: none;
+  background-color: #00796b;
+  color: white;
+  font-size: 1rem;
+  padding: 8px 14px;
+  border-radius: 30px;
+  box-shadow: 0 5px 15px rgba(0,121,107,0.5);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.1s ease;
+  user-select: none;
+}
+
+.expense-actions button:hover {
+  background-color: #004d40;
+  box-shadow: 0 12px 25px rgba(0, 121, 107, 0.7);
+}
+
+.expense-actions button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0,121,107,0.7);
+}
+
+.expense-actions button:active {
+  transform: scale(0.95);
+}
+
+/* Modal overlay */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1100;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);
+  backdrop-filter: blur(3px);
+}
+
+/* Modal content */
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-content {
+  background-color: white;
+  margin: 10% auto;
+  padding: 25px 30px;
+  border-radius: 16px;
+  max-width: 420px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  position: relative;
+  transition: transform 0.3s ease;
+  animation: modalPopIn 0.3s ease forwards;
+}
+
+/* Close button */
+.closeBtn {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  font-size: 28px;
+  cursor: pointer;
+  color: #004d40;
+  font-weight: 700;
+  user-select: none;
+  transition: color 0.3s ease;
+}
+
+.closeBtn:hover {
+  color: #00796b;
+}
+
+/* Modal heading */
+.modal-content h2 {
+  margin-bottom: 18px;
+  font-weight: 700;
+  color: #00796b;
+}
+
+/* Modal form labels and inputs */
+.modal-content form label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+  color: #004d40;
+}
+
+.modal-content form input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.8px solid #b2dfdb;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.modal-content form input:focus {
+  outline: none;
+  border-color: #00796b;
+  box-shadow: 0 0 9px #00796b;
+}
+
+/* Modal form button */
+.modal-content form button {
+  background-color: #00796b;
+  color: white;
+  padding: 14px 0;
+  width: 100%;
+  margin-top: 20px;
+  border: none;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(0,121,107,0.6);
+  transition: background-color 0.3s ease;
+}
+
+.modal-content form button:hover {
+  background-color: #004d40;
+}
+
+/* Chart selector */
+#chartPeriod {
+  display: block;
+  width: 160px;
+  margin: 0 auto 25px;
+  padding: 10px 15px;
+  font-size: 1rem;
+  border-radius: 30px;
+  border: 1.8px solid #b2dfdb;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+#chartPeriod:hover,
+#chartPeriod:focus {
+  border-color: #00796b;
+  outline: none;
+  box-shadow: 0 0 8px #00796b;
+}
+
+/* Loader spinner */
+.loader {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #00796b;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  form input, form button {
+    min-width: 100%;
+  }
+  
+  .filter {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  #chartPeriod {
+    width: 100%;
+  }
+}
+
+/* Dark Mode */
+body.dark-mode {
+  background: #121212;
+  color: #eee;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.dark-mode .container {
+  background-color: #1f1f1f;
+  box-shadow: 0 15px 30px rgba(255 255 255 / 0.1);
+}
+
+body.dark-mode #darkModeToggle {
+  background-color: #388e3c;
+  box-shadow: 0 6px 15px rgba(56,142,60,0.5);
+  color: #e0f2f1;
+}
+
+body.dark-mode #darkModeToggle:hover {
+  background-color: #2e7d32;
+}
+
+body.dark-mode form input,
+body.dark-mode form button,
+body.dark-mode #chartPeriod {
+  background-color: #333;
+  color: #eee;
+  border-color: #555;
+}
+
+body.dark-mode form input:focus {
+  border-color: #81c784;
+  box-shadow: 0 0 8px #81c784;
+}
+
+body.dark-mode form button:hover {
+  background-color: #2e7d32;
+  box-shadow: 0 6px 15px rgba(46,125,50,0.6);
+}
+
+body.dark-mode .filter label {
+  color: #a5d6a7;
+}
+
+body.dark-mode #totalAmount {
+  color: #81c784;
+}
+
+body.dark-mode #expense-list {
+  background-color: #222;
+  box-shadow: inset 0 0 15px rgba(255 255 255 / 0.05);
+}
+
+body.dark-mode .expense-date-group {
+  color: #a5d6a7;
+  border-bottom-color: #81c784;
+}
+
+body.dark-mode .expense-item {
+  background-color: #2e7d32;
+  border-bottom-color: #81c784;
+  color: #c8e6c9;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+}
+
+body.dark-mode .expense-item:hover {
+  background-color: #388e3c;
+}
+
+body.dark-mode .expense-info {
+  color: #dcedc8;
+}
+
+body.dark-mode .expense-actions button {
+  background-color: #81c784;
+  color: #1b5e20;
+  box-shadow: 0 5px 15px rgba(129,199,132,0.7);
+}
+
+body.dark-mode .expense-actions button:hover {
+  background-color: #4caf50;
+  box-shadow: 0 8px 20px rgba(76,175,80,0.9);
+}
+
+body.dark-mode .modal-content {
+  background-color: #333;
+  color: #dcedc8;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.9);
+}
+
+body.dark-mode .closeBtn {
+  color: #a5d6a7;
+}
+
+body.dark-mode .modal-content form label {
+  color: #c8e6c9;
+}
+
+body.dark-mode .modal-content form input {
+  background-color: #444;
+  color: #dcedc8;
+  border-color: #666;
+}
+
+body.dark-mode .modal-content form input:focus {
+  border-color: #81c784;
+  box-shadow: 0 0 9px #81c784;
+}
+
+body.dark-mode .modal-content form button {
+  background-color: #81c784;
+  color: #1b5e20;
+}
+
+body.dark-mode .modal-content form button:hover {
+  background-color: #4caf50;
+}
